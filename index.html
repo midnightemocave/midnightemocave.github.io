@@ -36,6 +36,36 @@
     overflow: hidden;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
   }
+  .star {
+    position: fixed;
+    background: #ffffff;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: twinkle var(--duration) infinite ease-in-out;
+    z-index: 0;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.8); }
+    50% { opacity: 0.9; transform: scale(1.2); }
+  }
+  .meteor {
+    position: fixed;
+    width: 2px;
+    height: 80px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.8));
+    transform: rotate(45deg);
+    pointer-events: none;
+    animation: shooting 2.5s linear forwards;
+    z-index: 0;
+  }
+  @keyframes shooting {
+    0% { transform: translate(0, 0) rotate(45deg); opacity: 1; }
+    100% { transform: translate(-450px, 450px) rotate(45deg); opacity: 0; }
+  }
+  .container, .wall-box {
+    position: relative;
+    z-index: 10;
+  }
 </style>
 </head>
 <body>
@@ -60,6 +90,27 @@
       }
     }
     setTimeout(typeWriter, 600);
+        for (let i = 0; i < 80; i++) {
+      const star = document.createElement("div");
+      star.className = "star";
+      const size = Math.random() * 2 + 1;
+      star.style.width = size + "px";
+      star.style.height = size + "px";
+      star.style.left = Math.random() * 100 + "vw";
+      star.style.top = Math.random() * 100 + "vh";
+      star.style.setProperty("--duration", (Math.random() * 3 + 2) + "s");
+      document.body.appendChild(star);
+    }
+
+    setInterval(() => {
+      const meteor = document.createElement("div");
+      meteor.className = "meteor";
+      meteor.style.left = (Math.random() * 80 + 20) + "vw";
+      meteor.style.top = (Math.random() * 30) + "vh";
+      document.body.appendChild(meteor);
+      setTimeout(() => meteor.remove(), 2500);
+    }, 4500);
+
   </script>
 </body>
 </html>
