@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深夜のemo小洞</title>
+<style>
+  body {
+    margin: 0;
+    padding: 40px 20px;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .container {
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    margin-bottom: 40px;
+  }
+  #text {
+    font-size: 1.25rem;
+    line-height: 2.2;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+    white-space: pre-line;
+  }
+  .wall-box {
+    max-width: 750px;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div id="text"></div>
+  </div>
+
+  <!-- 深夜のemo小洞 留言牆 -->
+  <div class="wall-box">
+    <div class="padlet-embed" style="border:1px solid rgba(0,0,0,0.1);border-radius:2px;box-sizing:border-box;overflow:hidden;position:relative;width:100%;background:#F4F4F4"><p style="padding:0;margin:0"><iframe src="https://padlet.com" frameborder="0" allow="camera;microphone;geolocation;display-capture;clipboard-write" style="width:100%;height:608px;display:block;padding:0;margin:0"></iframe></p></div>
+  </div>
+
+  <script>
+    const message = "歡迎來到深夜のemo小洞。\n\n白天的情緒都收好了嗎？\n那些說不出口的心事、遺憾，或是偷偷喜歡某個人的心情，\n都可以按右下角的「+ 張貼」，\n安靜地留在這裡。";
+    let index = 0;
+    const textEl = document.getElementById("text");
+    function typeWriter() {
+      if (index < message.length) {
+        textEl.textContent += message.charAt(index);
+        index++;
+        setTimeout(typeWriter, 140);
+      }
+    }
+    setTimeout(typeWriter, 600);
+  </script>
+</body>
+</html>
